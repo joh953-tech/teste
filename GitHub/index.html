@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Técnico/a de Desenvolvimento de Software | ETPC</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Variáveis Globais */
+        :root {
+            --primary: #003B73;       /* Azul Escuro ETPC */
+            --secondary: #005B9F;     /* Azul Claro */
+            --accent: #F37021;        /* Laranja ETPC */
+            --accent-hover: #D85D15;
+            --bg-light: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --white: #FFFFFF;
+            --border-radius: 8px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset Básico e Box Sizing seguro */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(243, 112, 33, 0.3);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.875rem;
+            padding: 0.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .top-bar-contact {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Header / Navbar */
+        .header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        .logo span { color: var(--accent); }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+        .nav-link:hover, .nav-link:focus { color: var(--accent); }
+
+        /* Menu Mobile Toggle (Simulado via CSS) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(to right, rgba(0, 59, 115, 0.95), rgba(0, 59, 115, 0.7)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 5rem 5%;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .hero-content { max-width: 800px; }
+        .badge {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem); /* Tamanho fluido */
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: #E2E8F0;
+            margin-bottom: 2rem;
+            max-width: 650px;
+        }
+
+        /* Layout Principal (Grid Segura) */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Secções de Conteúdo */
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Banner CTE */
+        .cte-banner {
+            background-color: #E0F2FE;
+            border-left: 4px solid #0284C7;
+            padding: 1.5rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin-bottom: 3rem;
+            display: flex;
+            gap: 1.25rem;
+        }
+        .cte-banner-icon {
+            font-size: 1.75rem;
+            color: #0284C7;
+            flex-shrink: 0;
+        }
+        .cte-banner-text h3 {
+            color: #0369A1;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+        .cte-banner-text p {
+            color: #0C4A6E;
+            font-size: 0.95rem;
+        }
+
+        /* Grid de Funcionalidades */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .feature-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #E2E8F0;
+            transition: var(--transition);
+            height: 100%;
+        }
+        .feature-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            border-color: var(--secondary);
+        }
+        .feature-card i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .feature-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Sidebar Info Card */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+        }
+        .info-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #E2E8F0;
+        }
+        .info-card h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        .info-value {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* Lista de Saídas Profissionais */
+        .careers-list {
+            list-style: none;
+        }
+        .careers-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+        .careers-list li::before {
+            content: '\f00c'; /* FontAwesome Check icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0F172A;
+            color: #94A3B8;
+            padding: 4rem 5% 2rem;
+        }
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #1E293B;
+        }
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+        }
+        .footer-col p, .footer-col a {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .footer-col a:hover { color: var(--white); }
+        .footer-col i {
+            margin-top: 4px;
+            color: var(--text-muted);
+        }
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        /* Media Queries (Responsividade Perfeita) */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Esconde menu no mobile (necessita JS para abrir, ou CSS hack avançado) */
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .top-bar {
+                justify-content: center;
+                text-align: center;
+            }
+            .top-bar-contact {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+            .hero {
+                padding: 3rem 5%;
+                text-align: center;
+            }
+            .hero-content {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-contact">
+            <span><i class="fa-solid fa-phone"></i> (+351) 231 420 344</span>
+            <span><i class="fa-solid fa-envelope"></i> geral@etpc.pt</span>
+        </div>
+        <div>Cantanhede, Portugal</div>
+    </div>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">ETPC<span>.</span></a>
+            
+            <button class="menu-toggle" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-link">A Escola</a>
+                <a href="#" class="nav-link">Oferta Formativa</a>
+                <a href="#" class="nav-link">Projetos PRR</a>
+                <a href="#" class="btn btn-primary" style="margin-left: 1rem;">Inscrições</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="badge">Curso Profissional • Nível 4</span>
+                <h1>Técnico/a de Desenvolvimento de Software</h1>
+                <p>Domina as linguagens de programação mais procuradas pelo mercado. Cria aplicações, websites e sistemas inteligentes num ambiente prático e focado no teu futuro profissional.</p>
+                <a href="#inscricao" class="btn btn-primary btn-lg">Saber Mais & Inscrever</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container">
+        
+        <div class="content-wrapper">
+            
+            <div class="cte-banner">
+                <i class="fa-solid fa-microchip cte-banner-icon"></i>
+                <div class="cte-banner-text">
+                    <h3>Centro Tecnológico Especializado (CTE) Informática</h3>
+                    <p>Ao escolheres este curso, terás acesso direto aos novos laboratórios financiados pelo PRR. Trabalha com hardware de última geração e softwares profissionais utilizados pela indústria tecnológica global.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title"><i class="fa-solid fa-code"></i> O que vais aprender?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-brands fa-html5"></i>
+                    <h4>Desenvolvimento Web</h4>
+                    <p>Criação estruturada de websites responsivos e dinâmicos utilizando as tecnologias front-end modernas (HTML5, CSS3, JS).</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-server"></i>
+                    <h4>Bases de Dados</h4>
+                    <p>Modelação e gestão de dados relacionais (SQL), garantindo o armazenamento seguro e eficiente de informação.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h4>Aplicações Mobile</h4>
+                    <p>Desenvolvimento focado em dispositivos móveis, planeando a arquitetura e a experiência do utilizador (UI/UX).</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h4>Integração de Sistemas</h4>
+                    <p>Análise de requisitos de software e implementação de soluções informáticas seguras para empresas.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Saídas Profissionais</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Com certificação profissional nível 4, ficas imediatamente apto para o mercado de trabalho, ou com bases sólidas para prosseguir para o Ensino Superior (Licenciatura ou CTeSP).</p>
+            <ul class="careers-list">
+                <li>Programador/a de Aplicações Informáticas (Software Developer).</li>
+                <li>Programador/a Web (Frontend, Backend ou Fullstack).</li>
+                <li>Técnico/a Especialista em Gestão de Bases de Dados.</li>
+                <li>Técnico/a de Manutenção e Assistência Informática.</li>
+                <li>Consultor/a Júnior em Tecnologias de Informação.</li>
+            </ul>
+        </div>
+
+        <aside class="sidebar" id="inscricao">
+            <div class="info-card">
+                <h3>Detalhes do Curso</h3>
+                
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-label">Requisitos de Acesso</span>
+                        <span class="info-value">9º Ano de Escolaridade completo. Idade inferior a 20 anos.</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">Certificação</span>
+                        <span class="info-value">12º Ano e Nível 4 (EQAVET)</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">Formação Prática</span>
+                        <span class="info-value">Estágios Curriculares incluídos (FCT)</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">Benefícios</span>
+                        <span class="info-value">Possibilidade de Estágio Internacional (Erasmus+)</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn btn-primary" style="width: 100%;">
+                    Efetuar Inscrição Online
+                </a>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: var(--white); margin-bottom: 1.5rem; display: block;">ETPC<span>.</span></a>
+                    <p>A ETPC proporciona preparação para a vida ativa, através de uma formação integral e integrada, voltada para a Europa e para o mundo.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contactos</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> <span>Rua Padre Américo Nº 26<br>3060-186 Cantanhede</span></p>
+                    <p><i class="fa-solid fa-phone"></i> <span>(+351) 231 420 344</span></p>
+                    <p><i class="fa-solid fa-envelope"></i> <span>geral@etpc.pt</span></p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Acesso Rápido</h4>
+                    <a href="#"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem;"></i> E-community</a>
+                    <a href="#"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem;"></i> Projetos Cofinanciados</a>
+                    <a href="#"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem;"></i> Documentos Orientadores</a>
+                    <a href="#"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem;"></i> Livro de Reclamações</a>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Escola Técnico Profissional de Cantanhede. Todos os direitos reservados. (Mockup de desenvolvimento).</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
